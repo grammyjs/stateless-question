@@ -49,7 +49,7 @@ export class StatelessQuestion<Context extends BaseContext> {
 		return suffixMarkdownV2(this.uniqueIdentifier, additionalState);
 	}
 
-	async replyWithHTML(
+	replyWithHTML(
 		context: BaseContext,
 		text: string,
 		additionalState?: string,
@@ -61,7 +61,7 @@ export class StatelessQuestion<Context extends BaseContext> {
 		});
 	}
 
-	async replyWithMarkdown(
+	replyWithMarkdown(
 		context: BaseContext,
 		text: string,
 		additionalState?: string,
@@ -73,7 +73,7 @@ export class StatelessQuestion<Context extends BaseContext> {
 		});
 	}
 
-	async replyWithMarkdownV2(
+	replyWithMarkdownV2(
 		context: BaseContext,
 		text: string,
 		additionalState?: string,

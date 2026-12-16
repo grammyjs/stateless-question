@@ -24,27 +24,27 @@ await test("can replyWithMarkdown the question correctly", async (t) => {
 
 	const bot = new Bot("123:ABC");
 	(bot as any).botInfo = {};
-	const reply = t.mock.fn<BaseContext["reply"]>(async (text, extra) => {
+	const reply = t.mock.fn<BaseContext["reply"]>((text, extra) => {
 		strictEqual(text, "banana" + question.messageSuffixMarkdown());
 		deepStrictEqual(extra, {
 			parse_mode: "Markdown",
 			reply_markup: { force_reply: true },
 		});
 
-		return {
+		return Promise.resolve({
 			message_id: 42,
 			date: 42,
 			from: { id: 42, first_name: "Bob", is_bot: true },
 			chat: { id: 42, type: "private", first_name: "Bob" },
 			text: "666",
-		};
+		});
 	});
-	bot.use(async (ctx, next) => {
+	bot.use((ctx, next) => {
 		ctx.reply = reply;
 		return next();
 	});
 
-	bot.use(async (ctx) => question.replyWithMarkdown(ctx, "banana"));
+	bot.use((ctx) => question.replyWithMarkdown(ctx, "banana"));
 	await bot.handleUpdate({
 		update_id: 42,
 	});
@@ -56,27 +56,27 @@ await test("can replyWithMarkdownV2 the question correctly", async (t) => {
 
 	const bot = new Bot("123:ABC");
 	(bot as any).botInfo = {};
-	const reply = t.mock.fn<BaseContext["reply"]>(async (text, extra) => {
+	const reply = t.mock.fn<BaseContext["reply"]>((text, extra) => {
 		strictEqual(text, "banana" + question.messageSuffixMarkdown());
 		deepStrictEqual(extra, {
 			parse_mode: "MarkdownV2",
 			reply_markup: { force_reply: true },
 		});
 
-		return {
+		return Promise.resolve({
 			message_id: 42,
 			date: 42,
 			from: { id: 42, first_name: "Bob", is_bot: true },
 			chat: { id: 42, type: "private", first_name: "Bob" },
 			text: "666",
-		};
+		});
 	});
-	bot.use(async (ctx, next) => {
+	bot.use((ctx, next) => {
 		ctx.reply = reply;
 		return next();
 	});
 
-	bot.use(async (ctx) => question.replyWithMarkdownV2(ctx, "banana"));
+	bot.use((ctx) => question.replyWithMarkdownV2(ctx, "banana"));
 	await bot.handleUpdate({
 		update_id: 42,
 	});
@@ -88,27 +88,27 @@ await test("can replyWithHTML the question correctly", async (t) => {
 
 	const bot = new Bot("123:ABC");
 	(bot as any).botInfo = {};
-	const reply = t.mock.fn<BaseContext["reply"]>(async (text, extra) => {
+	const reply = t.mock.fn<BaseContext["reply"]>((text, extra) => {
 		strictEqual(text, "banana" + question.messageSuffixHTML());
 		deepStrictEqual(extra, {
 			parse_mode: "HTML",
 			reply_markup: { force_reply: true },
 		});
 
-		return {
+		return Promise.resolve({
 			message_id: 42,
 			date: 42,
 			from: { id: 42, first_name: "Bob", is_bot: true },
 			chat: { id: 42, type: "private", first_name: "Bob" },
 			text: "666",
-		};
+		});
 	});
-	bot.use(async (ctx, next) => {
+	bot.use((ctx, next) => {
 		ctx.reply = reply;
 		return next();
 	});
 
-	bot.use(async (ctx) => question.replyWithHTML(ctx, "banana"));
+	bot.use((ctx) => question.replyWithHTML(ctx, "banana"));
 	await bot.handleUpdate({
 		update_id: 42,
 	});

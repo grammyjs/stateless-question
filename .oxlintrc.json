@@ -19,7 +19,6 @@
 		"import/no-duplicates": ["error", { "preferInline": true }],
 		"max-lines": "allow",
 		"no-warning-comments": "warn",
-		"require-await": "allow",
 		"require-unicode-regexp": "allow",
 		"typescript/array-type": ["error", { "default": "array-simple" }],
 		"typescript/explicit-module-boundary-types": "error",
@@ -27,7 +26,6 @@
 		"typescript/no-non-null-assertion": "allow",
 		"typescript/prefer-nullish-coalescing": ["error", { "ignorePrimitives": { "string": true } }],
 		"typescript/prefer-readonly-parameter-types": ["allow", { "ignoreInferredTypes": true }],
-		"typescript/require-await": "allow",
 		"typescript/strict-boolean-expressions": [
 			"error",
 			{
