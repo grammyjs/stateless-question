@@ -66,7 +66,7 @@ export function suffixMarkdown(identifier: string, additionalState: string | und
 
 export function suffixMarkdownV2(identifier: string, additionalState: string | undefined): string {
 	// eslint-disable-next-line unicorn/prefer-string-replace-all
-	const part = url(identifier, additionalState).replace(/\)/g, String.raw`\)`);
+	const part = url(identifier, additionalState).replace(/\)/gu, String.raw`\)`);
 	return MARKDOWN_PREFIX + part + ")";
 }
 

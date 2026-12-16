@@ -17,12 +17,12 @@ await test("messageSuffixMarkdown additional state gets url encoded correctly", 
 
 await test("messageSuffixMarkdown throws on ) in identifier", () => {
 	throws(() => suffixMarkdown("uni)orns", undefined), {
-		message: /bracket.+\)/,
+		message: /bracket.+\)/u,
 	});
 });
 
 await test("messageSuffixMarkdown throws on ) in additionalState", () => {
-	throws(() => suffixMarkdown("unicorns", "b)a"), { message: /bracket.+\)/ });
+	throws(() => suffixMarkdown("unicorns", "b)a"), { message: /bracket.+\)/u });
 });
 
 await test("messageSuffixMarkdownV2", () => {
