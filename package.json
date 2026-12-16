@@ -4,54 +4,49 @@
 	"description": "Create stateless questions to Telegram users working in privacy mode",
 	"keywords": [
 		"grammy",
-		"stateless",
+		"message",
+		"mode",
+		"privacy",
 		"question",
 		"reply",
-		"privacy",
-		"mode",
-		"message"
+		"stateless"
 	],
 	"license": "MIT",
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/grammyjs/stateless-question.git"
-	},
 	"author": {
 		"name": "EdJoPaTo",
 		"email": "stateless-question-telegram-typescript@edjopato.de",
 		"url": "https://edjopato.de"
 	},
-	"scripts": {
-		"build": "rm -rf ./dist && tsc",
-		"prepack": "npm run build",
-		"test": "tsc --sourceMap && xo && c8 --all node --test --enable-source-maps"
-	},
-	"type": "module",
-	"engines": {
-		"node": ">=18"
-	},
-	"peerDependencies": {
-		"grammy": "^1.10.1"
-	},
-	"devDependencies": {
-		"@types/node": "^18.18.13",
-		"c8": "^10.1.2",
-		"grammy": "^1.10.1",
-		"typescript": "^6.0.2",
-		"xo": "^1.2.2"
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/grammyjs/stateless-question.git"
 	},
 	"files": [
 		"dist",
 		"!*.test.*",
 		"!test.*"
 	],
+	"type": "module",
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
-	"xo": [
-		{
-			"rules": {
-				"@typescript-eslint/naming-convention": "off"
-			}
-		}
-	]
+	"scripts": {
+		"build": "rm -rf ./dist && tsc",
+		"prepack": "npm run build",
+		"test": "tsc --sourceMap && oxlint && oxfmt --check && c8 --all node --test --enable-source-maps"
+	},
+	"devDependencies": {
+		"@types/node": "^18.18.13",
+		"c8": "^10.1.2",
+		"grammy": "^1.10.1",
+		"oxfmt": "^0.83.0",
+		"oxlint": "^1.98.0",
+		"oxlint-tsgolint": "^7.0.2009",
+		"typescript": "^7.0.2"
+	},
+	"peerDependencies": {
+		"grammy": "^1.10.1"
+	},
+	"engines": {
+		"node": ">=18"
+	}
 }

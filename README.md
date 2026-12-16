@@ -68,13 +68,10 @@ you want to know in which room an event is happening you can set the event as
 store the path to return the menu to.
 
 ```js
-const locationQuestion = new StatelessQuestion(
-	"target",
-	(ctx, additionalState) => {
-		console.log("Location of", additionalState, "is", ctx.message.text);
-		saveHeroLocation(additionalState, ctx.message.text);
-	},
-);
+const locationQuestion = new StatelessQuestion("target", (ctx, additionalState) => {
+	console.log("Location of", additionalState, "is", ctx.message.text);
+	saveHeroLocation(additionalState, ctx.message.text);
+});
 
 // Dont forget to use the middleware
 bot.use(locationQuestion.middleware());
@@ -84,11 +81,7 @@ bot.command("batman", async (ctx) => {
 });
 
 bot.command("superman", async (ctx) => {
-	return locationQuestion.replyWithMarkdown(
-		ctx,
-		"Where is superman?",
-		"superman",
-	);
+	return locationQuestion.replyWithMarkdown(ctx, "Where is superman?", "superman");
 });
 ```
 
@@ -103,17 +96,14 @@ In order to make `selected` work you need to reply to a message
 this.
 
 ```ts
-await ctx.replyWithHTML(
-	"What are unicorns doing?" + unicornQuestion.messageSuffixHTML(),
-	{
-		parse_mode: "HTML",
-		reply_to_message_id: ctx.message.message_id,
-		reply_markup: {
-			force_reply: true,
-			selective: true,
-		},
+await ctx.replyWithHTML("What are unicorns doing?" + unicornQuestion.messageSuffixHTML(), {
+	parse_mode: "HTML",
+	reply_to_message_id: ctx.message.message_id,
+	reply_markup: {
+		force_reply: true,
+		selective: true,
 	},
-);
+});
 ```
 
 ## Known Issues

@@ -1,5 +1,6 @@
-import type {Context as BaseContext} from 'grammy';
-import type {Message} from 'grammy/types';
+import type { Context as BaseContext } from "grammy";
+import type { Message } from "grammy/types";
+
 import {
 	getAdditionalState,
 	isContextReplyToMessage,
@@ -8,7 +9,7 @@ import {
 	suffixHTML,
 	suffixMarkdown,
 	suffixMarkdownV2,
-} from './identifier.ts';
+} from "./identifier.ts";
 
 type ConstOrPromise<T> = T | Promise<T>;
 export type AnswerFunction<Context extends BaseContext> = (
@@ -27,14 +28,8 @@ export class StatelessQuestion<Context extends BaseContext> {
 
 	middleware(): (context: Context, next: () => Promise<void>) => Promise<void> {
 		return async (context, next) => {
-			if (
-				isContextReplyToMessage(context)
-				&& isReplyToQuestion(context, this.uniqueIdentifier)
-			) {
-				const additionalState = getAdditionalState(
-					context,
-					this.uniqueIdentifier,
-				);
+			if (isContextReplyToMessage(context) && isReplyToQuestion(context, this.uniqueIdentifier)) {
+				const additionalState = getAdditionalState(context, this.uniqueIdentifier);
 				return this.#answer(context, additionalState);
 			}
 
@@ -61,8 +56,8 @@ export class StatelessQuestion<Context extends BaseContext> {
 	): Promise<Message.TextMessage> {
 		const textResult = text + this.messageSuffixHTML(additionalState);
 		return context.reply(textResult, {
-			reply_markup: {force_reply: true},
-			parse_mode: 'HTML',
+			reply_markup: { force_reply: true },
+			parse_mode: "HTML",
 		});
 	}
 
@@ -73,8 +68,8 @@ export class StatelessQuestion<Context extends BaseContext> {
 	): Promise<Message.TextMessage> {
 		const textResult = text + this.messageSuffixMarkdown(additionalState);
 		return context.reply(textResult, {
-			reply_markup: {force_reply: true},
-			parse_mode: 'Markdown',
+			reply_markup: { force_reply: true },
+			parse_mode: "Markdown",
 		});
 	}
 
@@ -85,8 +80,8 @@ export class StatelessQuestion<Context extends BaseContext> {
 	): Promise<Message.TextMessage> {
 		const textResult = text + this.messageSuffixMarkdownV2(additionalState);
 		return context.reply(textResult, {
-			reply_markup: {force_reply: true},
-			parse_mode: 'MarkdownV2',
+			reply_markup: { force_reply: true },
+			parse_mode: "MarkdownV2",
 		});
 	}
 }
