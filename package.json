@@ -23,8 +23,8 @@
 	},
 	"files": [
 		"dist",
-		"!*.test.*",
-		"!test.*"
+		"!**/*.test.*",
+		"!**/test.*"
 	],
 	"type": "module",
 	"main": "./dist/index.js",
