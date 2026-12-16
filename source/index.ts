@@ -2,7 +2,6 @@ import type { Context as BaseContext } from "grammy";
 import type { Message } from "grammy/types";
 
 import {
-	getAdditionalState,
 	isContextReplyToMessage,
 	isReplyToQuestion,
 	type ReplyToMessageContext,
@@ -28,9 +27,11 @@ export class StatelessQuestion<Context extends BaseContext> {
 
 	middleware(): (context: Context, next: () => Promise<void>) => Promise<void> {
 		return async (context, next) => {
-			if (isContextReplyToMessage(context) && isReplyToQuestion(context, this.uniqueIdentifier)) {
-				const additionalState = getAdditionalState(context, this.uniqueIdentifier);
-				return this.#answer(context, additionalState);
+			if (isContextReplyToMessage(context)) {
+				const additionalState = isReplyToQuestion(context, this.uniqueIdentifier);
+				if (typeof additionalState === "string") {
+					return this.#answer(context, additionalState);
+				}
 			}
 
 			await next();

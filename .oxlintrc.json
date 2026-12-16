@@ -1,6 +1,6 @@
 {
 	"$schema": "./node_modules/oxlint/configuration_schema.json",
-	"plugins": ["import", "jsdoc", "node", "oxc", "promise", "typescript", "unicorn"],
+	"plugins": ["import", "node", "oxc", "promise", "typescript", "unicorn"],
 	"categories": {
 		"correctness": "error",
 		"suspicious": "error",
@@ -22,7 +22,7 @@
 		"typescript/array-type": ["error", { "default": "array-simple" }],
 		"typescript/explicit-module-boundary-types": "error",
 		"typescript/no-import-type-side-effects": "error",
-		"typescript/no-non-null-assertion": "allow",
+		"typescript/no-non-null-assertion": "error",
 		"typescript/prefer-nullish-coalescing": ["error", { "ignorePrimitives": { "string": true } }],
 		"typescript/prefer-readonly-parameter-types": ["allow", { "ignoreInferredTypes": true }],
 		"typescript/strict-boolean-expressions": [

@@ -29,21 +29,21 @@ function getRelevantEntity<Context extends BaseContext>(
 	return relevantEntity;
 }
 
+/**
+ * Returns whether its a response to the question. *
+ *
+ * @returns False when not a reply, otherwise a string with the additionalState (which can be empty)
+ */
 export function isReplyToQuestion<Context extends BaseContext>(
 	context: ReplyToMessageContext<Context>,
 	identifier: string,
-): boolean {
+): false | string {
 	const relevantEntity = getRelevantEntity(context);
 	const expectedUrl = url(identifier, undefined);
-	return Boolean(relevantEntity?.url.startsWith(expectedUrl));
-}
+	if (!relevantEntity?.url.startsWith(expectedUrl)) {
+		return false;
+	}
 
-export function getAdditionalState<Context extends BaseContext>(
-	context: ReplyToMessageContext<Context>,
-	identifier: string,
-): string {
-	const relevantEntity = getRelevantEntity(context)!;
-	const expectedUrl = url(identifier, undefined);
 	const part = relevantEntity.url.slice(expectedUrl.length);
 	return decodeURIComponent(part);
 }
