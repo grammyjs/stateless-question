@@ -32,7 +32,7 @@
 	"scripts": {
 		"build": "rm -rf ./dist && tsc",
 		"prepack": "npm run build",
-		"test": "tsc --sourceMap && oxlint && oxfmt --check && c8 --all node --test --enable-source-maps"
+		"test": "rm -rf ./dist && tsc --noEmit && oxlint && oxfmt --check && c8 --all node --enable-source-maps --test"
 	},
 	"devDependencies": {
 		"@types/node": "^18.18.13",
