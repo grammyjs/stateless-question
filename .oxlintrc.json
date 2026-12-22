@@ -20,6 +20,7 @@
 		"max-lines": "allow",
 		"no-warning-comments": "warn",
 		"typescript/array-type": ["error", { "default": "array-simple" }],
+		"typescript/consistent-return": "allow",
 		"typescript/explicit-module-boundary-types": "error",
 		"typescript/no-import-type-side-effects": "error",
 		"typescript/no-non-null-assertion": "error",
